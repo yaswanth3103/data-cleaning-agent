@@ -1,0 +1,18 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas openpyxl jinja2
+      - run: python samples/make_messy_data.py
+      - run: python tests/test_core.py
+      - run: python tests/test_checks.py
+      - run: python tests/test_lessons.py
+      - run: python tests/test_excel_io.py
+      - run: python tests/test_ui_logic.py
+      - run: python tests/test_app_smoke.py
